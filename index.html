@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;display:flex;min-height:100vh;background:#f3f5f9;color:#14213d;font:14px/1.5 'Plus Jakarta Sans',sans-serif}
+aside{width:220px;flex:none;background:#0f2547;color:#fff;padding:16px 10px}
+.merek{font-weight:800;border-bottom:3px double #d4a62a;padding:0 6px 14px;margin-bottom:14px}
+aside h4{margin:18px 8px 6px;font-size:12px;color:#8fa6c8}
+aside button{display:block;width:100%;text-align:left;border:0;background:none;color:#fff;font:inherit;padding:9px 10px;border-radius:8px;cursor:pointer}
+aside button.aktif{background:#1d3a66;font-weight:600}
+.isi{flex:1;min-width:0}
+header{background:#fff;padding:14px 22px;font-weight:600;border-bottom:1px solid #e3e8f0}
+main{padding:20px;max-width:920px}
+.hero{background:linear-gradient(120deg,#0b2a5b,#1565c0 65%,#1f9fc9);color:#fff;border-radius:14px;padding:30px 22px}
+.hero h1{margin:4px 0;font-size:30px}
+.kisi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.kartu,section{background:#fff;border:1px solid #e3e8f0;border-radius:12px;padding:14px}
+.kartu b{display:block;font-size:26px}
+section{margin-bottom:12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #e3e8f0}
+progress{width:110px;accent-color:#1d4477}
+input,select{font:inherit;padding:8px;border:1px solid #cfd8e6;border-radius:6px;max-width:100%}
+label{display:inline-block;margin:0 10px 10px 0;font-weight:600}
+label>*{display:block}
+.btn{font:600 13px 'Plus Jakarta Sans',sans-serif;border:1px solid #1d4477;background:#1d4477;color:#fff;border-radius:7px;padding:8px 14px;cursor:pointer;margin:2px}
+.btn.putih{background:#fff;color:#1d4477}.btn:disabled{opacity:.5}
+li{overflow-wrap:anywhere}tfoot td{font-weight:800}
+@media(max-width:700px){body{display:block}aside{width:auto}main{padding:12px}}
+#layarLogin{position:fixed;inset:0;z-index:20;display:flex;overflow:auto;padding:16px;background:rgba(15,37,71,.45);backdrop-filter:blur(2px)}
+.kotak{margin:auto;width:min(400px,100%);background:#fff;border-radius:16px;padding:30px 24px;box-shadow:0 18px 45px #0004;text-align:center}
+.kotak h2{font-weight:600;margin:0;font-size:20px}.kotak p{margin:4px 0 16px}
+.tab{display:flex;gap:4px;padding:4px;border-radius:10px;background:#efebf9}
+.tab button{flex:1;border:0;border-radius:8px;padding:10px;background:none;font:600 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.tab button[aria-pressed=true]{background:#7e57c2;color:#fff}
+.kotak label{display:block;margin:16px 0;text-align:left}.kotak input{width:100%;padding:12px;background:#f1ecfb;border-color:#7e57c2}
+#masukLogin{width:100%;border:0;border-radius:7px;padding:13px;background:#e8761b;color:#fff;font:600 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.lingkar{--p:0;width:78px;height:78px;flex:none;border-radius:50%;display:grid;place-content:center;background:radial-gradient(closest-side,#fff 76%,transparent 77%),conic-gradient(#18a05e calc(var(--p)*1%),#dfe6ee 0);color:#14213d;font-weight:800;font-size:18px}
+.kepala{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hero .kepala{margin-top:12px}.bar{height:6px;border-radius:4px;background:#dfe6ee;overflow:hidden}.bar i{display:block;height:100%;background:#18a05e}
+.modul{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:600 14px 'Plus Jakarta Sans',sans-serif;color:inherit;background:none;border:0;border-bottom:1px solid #e3e8f0;padding:10px 4px;cursor:pointer}
+.modul span{font-size:24px}.modul span.st{font-size:12px}.modul div{flex:1}.modul em{font-style:normal;font-size:12px;background:#e6f5ed;color:#0d7a45;border-radius:6px;padding:2px 8px}
+.st{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.m{background:#d92d20;color:#fff}.k{background:#fdc500;color:#14213d}.h{background:#12864f;color:#fff}
+.bar i.m{background:#d92d20}.bar i.k{background:#fdc500}
+#periksa{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;gap:8px;background:#fff;padding:12px}
+#isiPeriksa{flex:1;min-height:0;overflow:auto;border:1px solid #cfd8e6;background:#667;text-align:center}#isiPeriksa canvas{display:block;width:100%;max-width:900px;margin:8px auto;background:#fff}#isiPeriksa iframe{width:100%;height:100%;border:0}#isiPeriksa p{color:#fff}#periksa textarea{width:100%;font:inherit;padding:8px}
+#menu.buram{filter:blur(4px);opacity:.6;user-select:none}
+#rekap{font-size:12px}#rekap th,#rekap td{padding:8px 4px;text-align:center;vertical-align:middle}#rekap th:nth-child(2),#rekap td:nth-child(2){text-align:left}
+main:has(>#rekap:not([hidden])){max-width:1300px}
+@media print{@page{size:A4 landscape;margin:10mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+aside,header,.isi main>:not(#rekap),#rekap button,#rekap footer,#layarLogin{display:none!important}
+body{display:block;background:#fff;min-height:0}main{padding:0;max-width:none!important}#rekap{border:0;padding:0;overflow:visible;font-size:9px}
+#rekap th,#rekap td{padding:3px 2px}#rekap .st{font-size:9px;padding:1px 5px}}
+</style></head><body>
+<div id="layarLogin" hidden><div class="kotak">
+  <div style="font-size:42px">🏡</div>
+  <h2>Dokumen Desa Kec. Winongan</h2><p>Silakan masuk untuk melanjutkan</p>
+  <div class="tab"><button id="tabDesa" aria-pressed="true">👤 Desa</button><button id="tabAdmin" aria-pressed="false">⚙️ Admin</button></div>
+  <label><span id="labelLogin">Kode Desa</span><input id="isianLogin" inputmode="numeric" autocomplete="off" placeholder="Masukkan kode desa tanpa titik"></label>
+  <p id="salah" role="alert" style="color:#b00020"></p>
+  <button id="masukLogin">Masuk</button>
+  <button class="btn putih" id="batalLogin" style="width:100%;margin:10px 0 0">Batal</button>
+</div></div>
+<div id="periksa" hidden><b id="namaPeriksa"></b><div id="isiPeriksa"></div>
+  <div id="kotakNilai"><textarea id="catatan" rows="2" placeholder="Catatan koreksi (wajib jika ditolak)"></textarea>
+  <button class="btn h" id="setujui">Setujui (selesai)</button> <button class="btn m" id="tolak">Tolak</button> <span id="pesanPeriksa" role="alert"></span></div>
+  <div><button class="btn putih" id="tutupPeriksa">Tutup</button> <button class="btn putih" id="tabBaru">Buka di tab baru</button> <button class="btn putih" id="unduhPeriksa">Unduh</button></div></div>
+<aside>
+  <div class="merek">🏛️ DOKUMEN DESA<br>KEC. WINONGAN</div>
+  <h4>Menu</h4>
+  <button id="beranda" class="aktif">🏠 Beranda</button>
+  <button id="menuRekap">📊 Rekap Desa</button>
+  <button id="menuAdmin" hidden>⚙️ Data Desa</button>
+  <button id="menuUnduh" hidden>⬇️ Unduh File</button>
+  <h4>LAPORAN</h4><div id="menu" class="buram" inert></div>
+</aside>
+<div class="isi">
+<header>Dokumen Desa Terpadu, Tahun <span class="th"></span></header>
+<main>
+  <label>Tahun<input id="tahun" type="number" min="2000" max="2099"></label>
+   <button class="btn putih" id="keluar" hidden>Keluar</button> <button class="btn" id="tombolLogin">🔑 Login</button>
+  <button class="btn putih" id="ekspor" hidden>Ekspor data</button>
+  <label id="kotakImpor" hidden>Impor data<input id="impor" type="file" accept=".json"></label>
+  <p id="status" role="status"></p>
+  
+
+  <div id="profil" hidden>
+    <div class="hero"><h1 id="namaDesa"></h1>Kec. Winongan, Pasuruan, Jawa Timur<br>Kode wilayah <b id="kodeTampil"></b>
+      <div class="kepala"><div class="lingkar" id="lingkarDesa"></div><div><b>Kelengkapan unggahan</b><br><span id="ketDesa"></span></div></div></div>
+    <section style="margin-top:12px"><h3>Data yang diunggah (12)</h3><div id="daftarModul"></div></section>
+  </div>
+
+  <section id="antrean" hidden><h3>Menunggu verifikasi</h3><ul id="isiAntrean"></ul></section>
+
+  <div id="depan">
+    <div class="hero"><span id="salam"></span><h1>Halo, WINONGAN</h1>Dokumen laporan setiap desa tahun <span class="th"></span>.</div>
+    <div class="kisi" id="angka"></div>
+    <section><h3>Desa</h3><table><thead><tr><th>No<th>Desa<th>Status<th>Kelengkapan<th></tr></thead><tbody id="tabel"></tbody></table></section>
+    <section><h3>Alur dokumen</h3><div class="kisi">
+      <div class="kartu">1. Pilih desa</div><div class="kartu">2. Pilih jenis laporan</div>
+      <div class="kartu">3. Unggah file</div><div class="kartu">4. Cek kelengkapan</div></div></section>
+  </div>
+
+  <section id="rekap" hidden>
+    <h3>Rekap Desa, Tahun <span class="th"></span></h3>
+    
+    <button class="btn" id="eksporRekap">Ekspor ke Excel (CSV)</button> <button class="btn putih" id="cetakRekap">🖨️ Cetak</button>
+    <table><thead><tr><th>No<th>Desa<th>RPJMDes<th>Laporan Musrenbangda<th>RKP Desa<th>APBDes Awal<th>APBDes Perubahan<th>LRA Semester 1<th>LRA Semester 2<th>Monev Tahap 1<th>Monev Tahap 2<th>Himbauan Camat<th>SP 1<th>Aset Desa<th>Progres</tr></thead><tbody id="isiRekap"></tbody><tfoot id="totalRekap"></tfoot></table>
+    <footer id="kakiRekap" hidden style="margin-top:12px;text-align:right"><button class="btn" id="eksporHtml">Ekspor HTML</button></footer>
+  </section>
+
+  <section id="admin" hidden>
+    <h3>Data Desa</h3>
+    <label>Nama desa<input id="namaBaru"></label>
+    <label>Kode wilayah<input id="kodeBaru" inputmode="numeric" placeholder="3514192001"></label>
+    <button class="btn" id="tambah">Tambah desa</button><br>
+    <button class="btn" id="templateDesa">Unduh template CSV</button><br>
+    <label>Impor daftar desa (isi template, simpan sebagai CSV)<input id="csvDesa" type="file" accept=".csv"></label>
+    <button class="btn putih" id="eksporDesa">Ekspor daftar desa</button><br>
+    <label>Sandi admin baru<input id="sandiBaru" type="password"></label>
+    <button class="btn putih" id="gantiSandi">Ganti sandi</button>
+    <table><thead><tr><th>No<th>Desa<th>Kode login<th>PIN<th></tr></thead><tbody id="isiDesa"></tbody></table>
+  </section>
+
+  <section id="unduhan" hidden>
+    <h3>Unduh File, Tahun <span class="th"></span></h3>
+    <label>Desa<select id="saringDesa"></select></label><label>Laporan<select id="saringJenis"></select></label><br>
+    <button class="btn" id="unduhPilih">Unduh yang dipilih</button> <button class="btn putih" id="unduhSemua">Unduh semua</button>
+    <table><thead><tr><th><input type="checkbox" id="pilihSemua" aria-label="Pilih semua"><th>Desa<th>Laporan<th>Status<th>Nama file unduhan</tr></thead><tbody id="isiUnduh"></tbody></table>
+  </section>
+
+  <section id="form" hidden>
+    <div class="kepala" style="justify-content:space-between"><h3 id="judul"></h3><div class="lingkar" id="lingkarJenis"></div></div><p>Status: <span id="statusJenis"></span></p>
+    <label>Desa<select id="desa"></select></label>
+    <label>Jenis laporan<select id="jenis"></select></label>
+    <label>File PDF (boleh banyak, maks. 20 MB per file)<input id="file" type="file" accept=".pdf,application/pdf" multiple></label><br>
+    <button class="btn" id="kirim">Simpan file</button>
+    
+    <ul id="hasil"></ul>
+    <div id="verifAdmin" hidden><h3>Verifikasi semua desa</h3>
+      <table><thead><tr><th>No<th>Desa<th>Status<th>File</tr></thead><tbody id="isiVerif"></tbody></table></div>
+  </section>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const URUT = ['RPJMDes', 'Laporan Musrenbangda', 'RKP Desa', 'APBDes Awal', 'APBDes Perubahan',
+  'LRA Semester 1', 'LRA Semester 2', 'Monev Tahap 1', 'Monev Tahap 2', 'Himbauan Camat', 'SP 1', 'Aset Desa'];
+const AWAL = 'Minggir,Karang Tengah,Kedungrejo,Umbulan,Sidepan,Sruwi,Jeladri,Sumberrejo,Prodo,Lebak,Menyarik,Kandung,Mendalan,Penataan,Winongan Kidul,Bandaran,Winongan Lor,Gading'
+  .split(',').map((nama, i) => ({nama, kode: String(3514192001 + i)}));
+let DESA = AWAL, user = null;
+const info = t => $('status').textContent = t;
+const el = (tag, teks, cls) => { const e = document.createElement(tag); e.textContent = teks; if (cls) e.className = cls; return e; };
+const tombol = (teks, aksi, cls = 'btn putih') => { const b = el('button', teks, cls); b.onclick = aksi; return b; };
+const baris = isi => { const tr = el('tr', ''); isi.forEach(t => { const td = el('td', ''); td.append(t); tr.append(td); }); return tr; };
+const milik = () => !user || user.admin ? DESA : DESA.filter(v => v.kode === user.kode);
+
+// Data disimpan di Google Drive lewat Apps Script. Tempel URL Web App (berakhiran /exec) di bawah.
+const API = 'https://script.google.com/macros/s/AKfycbzxScwO0QrGBDOF83cxbMNjnAkqP6ps_ioQvzuJozXxi8MYFaU43-DO2UzrmhQ7SisX/exec';
+let berkas = [], auth = null;
+const semua = async () => berkas;
+async function api(aksi, data = {}) {
+  const r = await fetch(API, {method: 'POST', body: JSON.stringify({aksi, auth, ...data})});
+  const j = await r.json();
+  if (j.error) throw new Error(j.error);
+  if (j.file) { berkas = j.file; DESA = j.desa; }
+  return j;
+}
+async function kirimAksi(aksi, data, pesan) {
+  info('Menyimpan ke Google Drive…');
+  try { await api(aksi, data); isiPilihanTetap(); await segarkan(); info(pesan); return true; }
+  catch (e) { info('Gagal: ' + e.message); return false; }
+}
+function isiPilihanTetap() { const d = $('desa').value; isiPilihan(); if (milik().some(v => v.nama === d)) $('desa').value = d; }
+async function ambilBlob(f) {
+  if (!f.blob) {
+    info('Mengambil file dari Drive…');
+    const {isi} = await api('isi', {id: f.id});
+    f.blob = await (await fetch('data:application/pdf;base64,' + isi)).blob();
+    info('');
+  }
+  return f.blob;
+}
+const unduhFile = async f => { try { unduh(namaFile(f), await ambilBlob(f)); } catch (e) { info('Gagal: ' + e.message); } };
+function unduh(nama, blob) {
+  const a = el('a', ''); a.href = URL.createObjectURL(blob); a.download = nama; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+const csv = rows => new Blob(['\ufeff' + rows.map(r => r.map(c => `"${String(c).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`).join(';')).join('\r\n')], {type: 'text/csv'});
+
+let halamanAktif = 'beranda';
+function buka(h, jenis, desa) {
+  if (!user && h !== 'beranda') return bukaLogin();
+  halamanAktif = h;
+  $('depan').hidden = h !== 'beranda';
+  ['rekap', 'admin', 'form', 'unduhan'].forEach(x => $(x).hidden = h !== x);
+  if (jenis) $('jenis').value = jenis;
+  if (desa) $('desa').value = desa;
+  const aktif = h === 'form' ? $('menu').children[URUT.indexOf($('jenis').value)] : $({beranda: 'beranda', rekap: 'menuRekap', admin: 'menuAdmin', unduhan: 'menuUnduh'}[h]);
+  document.querySelectorAll('aside button').forEach(b => b.classList.toggle('aktif', b === aktif));
+  $('judul').textContent = $('jenis').value;
+  $('file').value = ''; info(''); segarkan();
+}
+let barisRekap = [], dibuka = null;
+const LABEL = [['1. Upload', 'm'], ['2. Verifikasi', 'k'], ['3. Selesai', 'h'], ['Ditolak, upload ulang', 'm']];
+function status(list) {
+  const a = list.filter(f => f.status !== 'diganti');
+  if (!a.length) return 0;
+  if (a.some(f => !f.status)) return 1;
+  return a.some(f => f.status === 'tolak') ? 3 : 2;
+}
+const lencana = n => el('span', LABEL[n][0], 'st ' + LABEL[n][1]);
+function progres(n) {
+  const kotak = el('div', `${n}/12 (${Math.round(n / 12 * 100)}%)`), bar = el('div', '', 'bar'), isi = el('i', '');
+  kotak.style.minWidth = '120px'; isi.style.width = n / 12 * 100 + '%'; bar.append(isi); kotak.append(bar);
+  return kotak;
+}
+let daftarUnduh = [];
+// Nama unduhan: NamaDesa_NoLaporan_Tahun_namaasli.pdf
+function namaFile(f) {
+  const desa = DESA.find(d => d.kode === f.kode)?.nama || f.kode;
+  return [desa, String(URUT.indexOf(f.jenis) + 1).padStart(2, '0') + ' ' + f.jenis, f.tahun, f.nama]
+    .join('_').replace(/[\\/:*?"<>|]+/g, '-');
+}
+// ZIP tanpa kompresi, dibuat di browser tanpa pustaka tambahan
+const TABEL_CRC = Array.from({length: 256}, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+async function buatZip(files) {
+  const isi = [], pusat = [], dipakai = new Set();
+  let posisi = 0, panjangPusat = 0;
+  const kepala = (ukuran, nilai) => { const d = new DataView(new ArrayBuffer(ukuran)); nilai.forEach(([p, v, n]) => n === 4 ? d.setUint32(p, v, true) : d.setUint16(p, v, true)); return d.buffer; };
+  for (const f of files) {
+    let nama = namaFile(f);
+    for (let i = 2; dipakai.has(nama.toLowerCase()); i++) nama = namaFile(f).replace(/(\.pdf)?$/i, ` (${i})$1`);
+    dipakai.add(nama.toLowerCase());
+    const n = new TextEncoder().encode(nama), data = new Uint8Array(await f.blob.arrayBuffer());
+    let crc = 0xFFFFFFFF;
+    for (const b of data) crc = TABEL_CRC[(crc ^ b) & 255] ^ (crc >>> 8);
+    crc = (crc ^ 0xFFFFFFFF) >>> 0;
+    const sama = geser => [[geser, 20, 2], [geser + 2, 0x800, 2], [geser + 8, 0x21, 2], [geser + 10, crc, 4], [geser + 14, data.length, 4], [geser + 18, data.length, 4], [geser + 22, n.length, 2]];
+    isi.push(kepala(30, [[0, 0x04034b50, 4], ...sama(4)]), n, f.blob);
+    pusat.push(kepala(46, [[0, 0x02014b50, 4], [4, 20, 2], ...sama(6), [42, posisi, 4]]), n);
+    posisi += 30 + n.length + data.length; panjangPusat += 46 + n.length;
+  }
+  const akhir = kepala(22, [[0, 0x06054b50, 4], [8, files.length, 2], [10, files.length, 2], [12, panjangPusat, 4], [16, posisi, 4]]);
+  return new Blob([...isi, ...pusat, akhir], {type: 'application/zip'});
+}
+async function unduhBanyak(files) {
+  if (!user?.admin) return;
+  if (!files.length) return info('Belum ada file yang dipilih.');
+  if (files.length === 1) return unduhFile(files[0]);
+  info('Menyiapkan ZIP…');
+  try {
+    for (const f of files) await ambilBlob(f);
+    const desa = [...new Set(files.map(f => DESA.find(d => d.kode === f.kode)?.nama || f.kode))];
+    unduh(`${desa.length === 1 ? desa[0] : 'Semua Desa'}_${$('tahun').value}.zip`, await buatZip(files));
+    info(files.length + ' file diunduh dalam satu ZIP.');
+  } catch { info('ZIP gagal dibuat. Coba pilih lebih sedikit file.'); }
+}
+function tutupPeriksa() {
+  $('periksa').hidden = true; $('isiPeriksa').replaceChildren();
+  if (dibuka) URL.revokeObjectURL(dibuka.url);
+  dibuka = null;
+}
+async function periksa(f) {
+  try { await ambilBlob(f); } catch (e) { return info('Gagal: ' + e.message); }
+  dibuka = {f, url: URL.createObjectURL(new Blob([f.blob], {type: 'application/pdf'}))};
+  const v = DESA.find(x => x.kode === f.kode);
+  $('namaPeriksa').textContent = `${v ? v.nama : f.kode}, ${f.jenis}, ${f.nama}`;
+  tampilPdf(f, dibuka); $('catatan').value = f.catatan || ''; $('pesanPeriksa').textContent = '';
+  $('kotakNilai').hidden = !user.admin; $('periksa').hidden = false;
+}
+// PDF digambar per halaman (PDF.js); tanpa internet memakai penampil bawaan browser
+async function tampilPdf(f, sesi) {
+  const kotak = $('isiPeriksa');
+  if (!window.pdfjsLib) {
+    const i = el('iframe', ''); i.src = sesi.url; i.title = 'Isi file'; kotak.replaceChildren(i); return;
+  }
+  kotak.replaceChildren(el('p', 'Membuka dokumen…'));
+  try {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({data: await f.blob.arrayBuffer(), isEvalSupported: false}).promise;
+    if (dibuka !== sesi) return;
+    kotak.replaceChildren();
+    for (let n = 1; n <= pdf.numPages && dibuka === sesi; n++) {
+      const hal = await pdf.getPage(n), vp = hal.getViewport({scale: 1.5}), c = el('canvas', '');
+      c.width = vp.width; c.height = vp.height; kotak.append(c);
+      await hal.render({canvasContext: c.getContext('2d'), viewport: vp}).promise;
+    }
+  } catch { if (dibuka === sesi) kotak.replaceChildren(el('p', 'Dokumen tidak bisa ditampilkan. File mungkin rusak atau bersandi; coba tombol Unduh.')); }
+}
+$('tabBaru').onclick = () => dibuka && window.open(dibuka.url, '_blank');
+$('unduhPeriksa').onclick = () => dibuka && unduhFile(dibuka.f);
+async function nilai(hasil) {
+  if (!user?.admin || !dibuka) return;
+  const catatan = $('catatan').value.trim();
+  if (hasil === 'tolak' && !catatan) return $('pesanPeriksa').textContent = 'Isi catatan koreksi dulu.';
+  if (await kirimAksi('nilai', {id: dibuka.f.id, hasil, catatan}, hasil === 'ok' ? 'File disetujui dan masuk folder tahun/desa.' : 'File ditolak dengan catatan.')) tutupPeriksa();
+}
+$('setujui').onclick = () => nilai('ok');
+$('tolak').onclick = () => nilai('tolak');
+$('tutupPeriksa').onclick = tutupPeriksa;
+async function segarkan() {
+  const th = $('tahun').value;
+  document.querySelectorAll('.th').forEach(e => e.textContent = th);
+  ['tabel', 'angka', 'isiRekap', 'isiDesa', 'hasil'].forEach(i => $(i).replaceChildren());
+  barisRekap = [];
+  const files = (await semua()).filter(f => f.tahun === th);
+  ['tabel', 'angka', 'isiRekap', 'isiDesa', 'hasil'].forEach(i => $(i).replaceChildren());
+  barisRekap = milik().map((v, i) => {
+    const f = files.filter(x => x.kode === v.kode);
+    const st = URUT.map(j => status(f.filter(x => x.jenis === j)));
+    const n = st.filter(x => x === 1 || x === 2).length;
+    const umum = st.every(x => x === 2) ? 2 : st.includes(1) ? 1 : 0;
+    $('tabel').append(baris([i + 1, v.nama, lencana(umum), progres(n),
+      tombol('Buka', () => buka('form', null, v.nama), 'btn')]));
+    $('isiRekap').append(baris([i + 1, v.nama, ...st.map(x => { const t = el('span', ['U', 'V', '✓', 'X'][x], 'st ' + LABEL[x][1]); t.title = LABEL[x][0]; return t; }), progres(n)]));
+    return [i + 1, v.nama, ...st.map(x => LABEL[x][0]), n, Math.round(n / 12 * 100) + '%'];
+  });
+  const terisi = barisRekap.map(r => r.at(-2));
+  const total = terisi.reduce((a, b) => a + b, 0), maks = terisi.length * 12;
+  $('totalRekap').replaceChildren();
+  if (maks) {
+    const tr = el('tr', ''), judul = el('th', 'Total semua desa'), nilaiTotal = el('th', `${total}/${maks} (${Math.round(total / maks * 100)}%)`);
+    judul.colSpan = 14; tr.append(judul, nilaiTotal); $('totalRekap').append(tr);
+  }
+  $('kakiRekap').hidden = !user?.admin;
+  [['Desa', terisi.length], ['Belum diisi', terisi.filter(n => !n).length], ['Lengkap', terisi.filter(n => n === 12).length],
+   ['Total file', files.filter(f => milik().some(v => v.kode === f.kode)).length]].forEach(([a, n]) => {
+    const k = el('div', a, 'kartu'); k.append(el('b', n)); $('angka').append(k);
+  });
+  const v = milik().find(x => x.nama === $('desa').value);
+  const laporan = files.filter(f => v && f.kode === v.kode && f.jenis === $('jenis').value);
+  $('statusJenis').replaceChildren(lencana(status(laporan)));
+  laporan.forEach(f => {
+    const li = el('li', f.nama + ' ');
+    li.append(f.status === 'diganti' ? el('span', 'Sudah diganti', 'st') : lencana(f.status === 'ok' ? 2 : f.status === 'tolak' ? 3 : 1), ' ',
+      tombol(user?.admin ? 'Periksa' : 'Lihat', () => periksa(f)), tombol('Unduh', () => unduhFile(f)));
+    if (user?.admin || f.status !== 'ok') li.append(tombol('Hapus', async () => {
+      if (!confirm('Hapus ' + f.nama + '?')) return;
+      await kirimAksi('hapus', {id: f.id}, 'File dihapus.');
+    }));
+    if (f.status === 'tolak') li.append(el('div', 'Catatan admin: ' + f.catatan));
+    $('hasil').append(li);
+  });
+  $('verifAdmin').hidden = !user?.admin;
+  $('isiVerif').replaceChildren(...(user?.admin ? DESA : []).map((d, i) => {
+    const milikDesa = files.filter(f => f.kode === d.kode && f.jenis === $('jenis').value), sel = el('div', '');
+    milikDesa.filter(f => f.status !== 'diganti').forEach(f => {
+      const satu = el('div', f.nama + ' ');
+      satu.append(tombol('Buka & verifikasi', () => periksa(f), 'btn'), tombol('Unduh', () => unduhFile(f)));
+      sel.append(satu);
+    });
+    if (!sel.children.length) sel.textContent = 'Belum ada file';
+    return baris([i + 1, d.nama, lencana(status(milikDesa)), sel]);
+  }));
+  daftarUnduh = [];
+  if (user?.admin) {
+    const sd = $('saringDesa').value, sj = $('saringJenis').value;
+    daftarUnduh = files.filter(f => f.status !== 'diganti' && (!sd || f.kode === sd) && (!sj || f.jenis === sj))
+      .sort((a, b) => a.kode.localeCompare(b.kode) || URUT.indexOf(a.jenis) - URUT.indexOf(b.jenis));
+    $('saringDesa').replaceChildren(new Option('Semua desa', ''), ...DESA.map(d => new Option(d.nama, d.kode)));
+    $('saringDesa').value = sd;
+  }
+  $('pilihSemua').checked = false;
+  $('isiUnduh').replaceChildren(...daftarUnduh.map((f, i) => {
+    const c = el('input', ''); c.type = 'checkbox'; c.value = i; c.setAttribute('aria-label', 'Pilih ' + namaFile(f));
+    return baris([c, DESA.find(d => d.kode === f.kode)?.nama || f.kode, f.jenis, lencana(f.status === 'ok' ? 2 : f.status === 'tolak' ? 3 : 1), namaFile(f)]);
+  }));
+  $('antrean').hidden = !(user?.admin && halamanAktif === 'beranda');
+  $('isiAntrean').replaceChildren(...(user?.admin ? files.filter(f => !f.status) : []).map(f => {
+    const d = DESA.find(x => x.kode === f.kode), li = el('li', `${d ? d.nama : f.kode}, ${f.jenis}, ${f.nama} `);
+    li.append(tombol('Periksa', () => periksa(f), 'btn'));
+    return li;
+  }));
+  if (!$('isiAntrean').children.length) $('isiAntrean').append(el('li', 'Tidak ada file yang menunggu.'));
+  const persen = (id, p) => { $(id).style.setProperty('--p', p); $(id).textContent = p + '%'; };
+  const desaLogin = user && !user.admin, beranda = halamanAktif === 'beranda';
+  $('depan').hidden = !beranda || desaLogin; $('profil').hidden = !beranda || !desaLogin;
+  persen('lingkarJenis', [1, 2].includes(status(laporan)) ? 100 : 0);
+  if (desaLogin) {
+    const d = milik()[0], punya = files.filter(f => f.kode === d.kode);
+    const st = URUT.map(j => status(punya.filter(f => f.jenis === j)));
+    const terisiDesa = st.filter(x => x === 1 || x === 2).length;
+    $('namaDesa').textContent = 'Desa ' + d.nama; $('kodeTampil').textContent = d.kode;
+    persen('lingkarDesa', Math.round(terisiDesa / 12 * 100));
+    $('ketDesa').textContent = `${terisiDesa} dari 12 laporan diunggah, ${st.filter(x => x === 2).length} selesai`;
+    const ikon = ['🗺️', '📝', '📅', '💰', '🔄', '📈', '📊', '🔍', '🔎', '📣', '⚠️', '🏢'];
+    $('daftarModul').replaceChildren(...URUT.map((j, i) => {
+      const b = tombol('', () => buka('form', j), 'modul'), tengah = el('div', `${String(i + 1).padStart(2, '0')} ${j}`);
+      const bar = el('div', '', 'bar'), isi = el('i', '', LABEL[st[i]][1]); isi.style.width = '100%'; bar.append(isi); tengah.append(bar);
+      b.append(el('span', ikon[i]), tengah, lencana(st[i]));
+      return b;
+    }));
+  }
+  if (user?.admin) DESA.forEach((d, i) => $('isiDesa').append(baris([i + 1, d.nama, d.kode, d.pin || '', tombol('Hapus', () => {
+    if (!confirm('Hapus desa ' + d.nama + '?')) return;
+    kirimAksi('hapusDesa', {kode: d.kode}, 'Desa dihapus.');
+  })])));
+}
+function isiPilihan() { $('desa').replaceChildren(...milik().map(v => new Option(v.nama))); }
+
+function masuk(u) {
+  tutupLogin();
+  $('menu').classList.remove('buram'); $('menu').inert = false;
+  ['keluar'].forEach(i => $(i).hidden = false); $('tombolLogin').hidden = true;
+  user = u; $('menuAdmin').hidden = $('menuUnduh').hidden = !u.admin;
+  isiPilihan(); buka('beranda'); info(u.admin ? 'Masuk sebagai admin.' : 'Masuk sebagai Desa ' + milik()[0].nama + '.');
+}
+let modeAdmin = false;
+const kunciAplikasi = v => document.querySelectorAll('aside,.isi').forEach(e => e.inert = v);
+function bukaLogin() { $('layarLogin').hidden = false; kunciAplikasi(true); pilihMode(false); }
+function tutupLogin() { $('layarLogin').hidden = true; kunciAplikasi(false); }
+$('tombolLogin').onclick = bukaLogin;
+$('batalLogin').onclick = tutupLogin;
+function pilihMode(admin) {
+  modeAdmin = admin;
+  $('tabDesa').setAttribute('aria-pressed', !admin); $('tabAdmin').setAttribute('aria-pressed', admin);
+  $('labelLogin').textContent = admin ? 'Password' : 'Kode Desa';
+  const i = $('isianLogin');
+  i.type = admin ? 'password' : 'text'; i.inputMode = admin ? 'text' : 'numeric';
+  i.placeholder = admin ? 'Masukkan password admin' : 'Masukkan kode desa tanpa titik';
+  i.value = $('salah').textContent = ''; i.focus();
+  if (typeof pin !== 'undefined') pin.hidden = admin;
+}
+$('tabDesa').onclick = () => pilihMode(false);
+$('tabAdmin').onclick = () => pilihMode(true);
+const pin = el('input', '');
+pin.type = 'password'; pin.inputMode = 'numeric'; pin.placeholder = 'PIN desa (6 angka)'; pin.setAttribute('aria-label', 'PIN desa');
+$('isianLogin').after(pin);
+pin.onkeydown = e => { if (e.key === 'Enter') $('masukLogin').click(); };
+$('masukLogin').onclick = async () => {
+  const isi = $('isianLogin').value.trim(), kode = isi.replace(/[.\s]/g, '');
+  auth = modeAdmin ? {admin: true, sandi: isi} : {kode, pin: pin.value.trim()};
+  $('salah').textContent = 'Memeriksa…'; $('masukLogin').disabled = true;
+  try { await api('data'); pin.value = $('isianLogin').value = $('salah').textContent = ''; masuk(modeAdmin ? {admin: true} : {kode}); }
+  catch (e) { auth = null; $('salah').textContent = e instanceof TypeError ? 'Tidak bisa terhubung ke server.' : e.message; }
+  $('masukLogin').disabled = false;
+};
+$('isianLogin').onkeydown = e => { if (e.key === 'Enter') $('masukLogin').click(); };
+function tambahDesa(nama, kode) {
+  nama = String(nama || '').trim(); kode = String(kode || '').replace(/[.\s"]/g, '');
+  if (!nama || !/^\d{10}$/.test(kode) || DESA.some(v => v.kode === kode || v.nama.toLowerCase() === nama.toLowerCase())) return false;
+  DESA.push({nama, kode}); return true;
+}
+async function kirimDesa(daftar) {
+  if (await kirimAksi('tambahDesa', {desa: daftar}, daftar.length + ' desa ditambahkan.')) $('namaBaru').value = $('kodeBaru').value = '';
+}
+$('tambah').onclick = () => {
+  const lama = DESA.length;
+  if (!tambahDesa($('namaBaru').value, $('kodeBaru').value)) return info('Isi nama dan 10 angka kode yang belum dipakai.');
+  kirimDesa(DESA.splice(lama));
+};
+$('csvDesa').onchange = async e => {
+  const t = await e.target.files[0].text(), lama = DESA.length;
+  t.split(/\r?\n/).forEach(r => { const [a, b] = r.replace(/^\ufeff/, '').split(/[;,]/); const nama = a?.replace(/"/g, '').trim(); if (nama !== 'Contoh Desa') tambahDesa(nama, b); });
+  e.target.value = ''; kirimDesa(DESA.splice(lama));
+};
+$('templateDesa').onclick = () => unduh('template_desa.csv', csv([['Desa', 'Kode wilayah'], ['Contoh Desa', '3514192099']]));
+$('eksporDesa').onclick = () => unduh('data_desa.csv', csv([['Desa', 'Kode wilayah'], ...DESA.map(v => [v.nama, v.kode])]));
+$('eksporRekap').onclick = () => unduh(`rekap_${$('tahun').value}.csv`, csv([['No', 'Desa', ...URUT, 'Terisi', 'Persen'], ...barisRekap]));
+$('kirim').onclick = async () => {
+  const v = milik().find(x => x.nama === $('desa').value), files = [...$('file').files];
+  if (!v || !files.length) return info('Pilih desa dan file PDF.');
+  const tahun = $('tahun').value, jenis = $('jenis').value;
+  let n = 0, gagal = '';
+  $('kirim').disabled = true;
+  for (const f of files) {
+    if (!/\.pdf$/i.test(f.name) || f.size > 20 * 1024 * 1024) { gagal = 'Hanya PDF maksimal 20 MB.'; continue; }
+    info(`Mengunggah ${f.name}…`);
+    try {
+      await api('unggah', {kode: v.kode, tahun, jenis, nama: f.name, isi: (await keTeks(f)).split(',')[1]});
+      n++;
+    } catch (e) { gagal = e.message; }
+  }
+  $('kirim').disabled = false; $('file').value = ''; await segarkan(); info(`${n} dari ${files.length} file terkirim. ${gagal}`);
+};
+const keTeks = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
+
+URUT.forEach((j, i) => { $('jenis').add(new Option(j)); $('menu').append(tombol(`${i + 1}. ${j}`, () => buka('form', j), '')); });
+$('beranda').onclick = () => buka('beranda');
+$('menuRekap').onclick = () => buka('rekap');
+$('menuAdmin').onclick = () => buka('admin');
+$('eksporHtml').onclick = () => {
+  if (!user?.admin) return;
+  const th = $('tahun').value, gaya = document.querySelector('style').textContent;
+  const isi = `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Rekap Desa ${th.replace(/\D/g, '')}</title><style>${gaya}
+body{display:block;padding:20px;min-height:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>
+<h2>Rekap Dokumen Desa Kec. Winongan, Tahun ${th.replace(/\D/g, '')}</h2><p>Dibuat ${new Date().toLocaleDateString('id-ID')}. U = upload, V = verifikasi, ✓ = selesai, X = ditolak.</p>
+${$('isiRekap').closest('table').outerHTML}</body></html>`;
+  unduh(`rekap_${th}.html`, new Blob([isi], {type: 'text/html'}));
+};
+$('menuUnduh').onclick = () => buka('unduhan');
+URUT.forEach(j => $('saringJenis').add(new Option(j)));
+$('saringJenis').prepend(new Option('Semua laporan', '', true, true));
+$('saringDesa').onchange = $('saringJenis').onchange = segarkan;
+$('pilihSemua').onchange = e => $('isiUnduh').querySelectorAll('input').forEach(c => c.checked = e.target.checked);
+$('unduhPilih').onclick = () => unduhBanyak([...$('isiUnduh').querySelectorAll('input:checked')].map(c => daftarUnduh[c.value]));
+$('unduhSemua').onclick = () => unduhBanyak(daftarUnduh);
+$('cetakRekap').onclick = () => {
+  if (window !== window.top) return info('Cetak diblokir di pratinjau. Unduh file aplikasi ini, buka di Chrome, lalu klik Cetak lagi.');
+  window.print();
+};
+$('gantiSandi').onclick = async () => {
+  const baru = $('sandiBaru').value.trim();
+  if (baru.length < 8) return info('Password minimal 8 karakter.');
+  if (await kirimAksi('sandi', {baru}, 'Password admin diganti.')) { auth.sandi = baru; $('sandiBaru').value = ''; }
+};
+// Ambil perubahan dari pengguna lain setiap 1 menit
+setInterval(async () => {
+  if (!auth || !user || !$('periksa').hidden || halamanAktif === 'unduhan') return;
+  try { await api('data'); isiPilihanTetap(); await segarkan(); } catch {}
+}, 60000);
+$('keluar').onclick = () => { try { sessionStorage.setItem('dd_keluar', '1'); } catch {} location.reload(); };
+$('jenis').onchange = () => buka('form');
+$('desa').onchange = $('tahun').onchange = segarkan;
+$('tahun').value = new Date().getFullYear();
+$('salam').textContent = 'Selamat datang';
+segarkan();
+let baruKeluar = false;
+try { baruKeluar = !!sessionStorage.getItem('dd_keluar'); sessionStorage.removeItem('dd_keluar'); } catch {}
+if (!baruKeluar) bukaLogin();
+</script></body></html>
